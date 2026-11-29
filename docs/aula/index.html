@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modalità aula · Il Grande Quiz dell'Informatica</title>
+<meta name="description" content="Le domande sullo schermo o sulla TV, le risposte dal telefono: si entra inquadrando un QR. Le risposte si raccolgono e si correggono nell'area riservata. Opera di Danilo D'Auria, un progetto FeniceOS.">
+<meta name="author" content="Danilo D'Auria">
+<meta name="theme-color" content="#1b3a4b">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<link rel="stylesheet" href="../assets/stile.css">
+<link rel="stylesheet" href="../assets/home.css">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<div id="gq-barra"></div>
+<main class="aula-contenitore">
+  <header class="a-testa">
+    <span class="a-occhiello">Modalità aula · rispondere dal telefono</span>
+    <h1>Le domande sullo schermo, le risposte dal telefono</h1>
+    <p>Come nel Tutor Digitale: chi conduce apre lo schermo dell'aula sul computer collegato al monitor o alla TV, i partecipanti
+      inquadrano il QR e rispondono dal proprio telefono. Nessuna app da installare, nessun account.</p>
+  </header>
+
+  <div class="a-due">
+    <a class="a-percorso" href="schermo.html"><span class="a-scelta-ico"><i data-ico="schermo"></i></span>
+      <b>Apro lo schermo dell'aula</b>
+      <span>Scegliete il quiz e quante domande, poi proiettate il QR e le domande. Qui si raccolgono le risposte.</span>
+      <em>Apri lo schermo →</em></a>
+    <a class="a-percorso" href="telefono.html"><span class="a-scelta-ico" style="background:var(--verde)"><i data-ico="telefono"></i></span>
+      <b>Rispondo dal telefono</b>
+      <span>Si apre dal QR mostrato in aula. Si scrive il nome e si tocca la risposta: le domande restano sullo schermo grande.</span>
+      <em>Apri dal telefono →</em></a>
+  </div>
+
+  <section class="a-scheda">
+    <h2 style="font:800 1.4rem/1.2 var(--serif);color:var(--navy);margin:0 0 .6rem">Come si usa in aula</h2>
+    <ol class="a-passi">
+      <li><b>Si prepara</b>Chi conduce apre lo schermo, sceglie il Grande Quiz o il Quiz del Manuale e quante domande.</li>
+      <li><b>Si entra</b>Compare un QR con il codice dell'aula. Ognuno lo inquadra con la fotocamera e scrive il nome.</li>
+      <li><b>Si risponde</b>La domanda è grande sullo schermo; sul telefono si tocca A, B, C, D (oppure Vero o Falso). Chi ha bisogno alza la mano.</li>
+      <li><b>Si discute</b>Premete <b>Fine domanda</b>: lo schermo mostra quante risposte ha ricevuto ogni opzione, <b>mai quale è giusta</b>.
+        Poi <b>Prossima domanda</b>. Se volete tornare alle opzioni, c'è <b>Torna alla domanda</b>.</li>
+      <li><b>Si consegna</b>A fine quiz si scarica un file <code>.json</code> per partecipante, senza soluzioni.</li>
+      <li><b>Si corregge</b>I file si caricano nell'<a href="../riservato/">area riservata</a>: punteggi, errori e spiegazioni restano lì.</li>
+    </ol>
+  </section>
+
+  <aside class="a-nota a-nota-rete" style="margin-top:1rem">
+    <b>Rete necessaria.</b> Servono le porte <b>8884</b> (HiveMQ), <b>8084</b> (EMQX) e <b>8081</b> (Mosquitto); una rete che apre <b>solo la 443</b> ripiega su <b>public.cloud.shiftr.io</b>.
+  </aside>
+
+  <aside class="a-nota" style="margin-top:1rem">
+    <b>Che fine fanno i dati.</b> In questa modalità i messaggi tra schermo e telefoni passano <b>cifrati</b> (AES-GCM 256) da un broker
+    pubblico gratuito (HiveMQ, EMQX, Mosquitto; con la sola 443, shiftr.io): il broker vede soltanto testo illeggibile e un nome di stanza casuale. La chiave sta
+    nel QR e non viene mai inviata al broker. Non si inviano soluzioni né file. In questa modalità serve Internet su schermo e telefoni;
+    per tutto il resto il sito continua a funzionare anche senza rete. <b>Nessuna soluzione compare mai nelle pagine pubbliche.</b>
+  </aside>
+
+  <p style="margin-top:1.4rem"><a class="a-bt" href="../index.html"><i data-ico="indietro"></i> Torna al Grande Quiz</a></p>
+</main>
+<div id="gq-piede"></div>
+<script src="../assets/comune.js"></script>
+<script>GQ.monta("../", "");</script>
+</body>
+</html>

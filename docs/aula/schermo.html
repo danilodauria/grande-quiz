@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schermo dell'aula · Il Grande Quiz dell'Informatica</title>
+<meta name="description" content="Lo schermo grande della modalità aula: mostra le domande e il QR per rispondere dal telefono.">
+<meta name="author" content="Danilo D'Auria">
+<meta name="theme-color" content="#1b3a4b">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/stile.css">
+<link rel="stylesheet" href="aula.css">
+</head>
+<body>
+<div id="gq-barra"></div>
+<main id="app" class="aula-contenitore">
+  <noscript><p class="a-errore">Per usare la modalità aula serve JavaScript attivo nel browser.</p></noscript>
+</main>
+<div id="gq-piede"></div>
+<script src="../assets/comune.js"></script>
+<script src="../assets/qr.js"></script>
+<script src="../dati/grande-quiz.js"></script>
+<script src="../dati/manuale-quiz.js"></script>
+<script src="canale.js"></script>
+<script src="schermo.js"></script>
+<script>GQ.monta("../", "");</script>
+</body>
+</html>
