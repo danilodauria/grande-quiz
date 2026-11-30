@@ -11,6 +11,10 @@
   const C = window.GQ.canale;
   const app = document.getElementById("app");
   const NOME = "gq.aula.nome";
+  /* identificativo e risposte si ricordano per questa stanza: chi ricarica la pagina
+     rientra con lo stesso id (un solo nome sullo schermo) e ritrova le risposte date */
+  const ID = "gq.aula.id.";
+  const SCELTE = "gq.aula.scelte.";
 
   const T = { stanza: "", segreto: "", nome: "", id: "", canale: null, stato: null,
     scelte: Object.create(null), errore: "", collegamento: false, richiesta: null };
@@ -20,6 +24,14 @@
 
   function nomeSalvato() { try { return localStorage.getItem(NOME) || ""; } catch (e) { return ""; } }
   function salvaNome(n) { try { localStorage.setItem(NOME, n); } catch (e) { /* nulla */ } }
+  function idSalvato() { try { return localStorage.getItem(ID + T.stanza) || ""; } catch (e) { return ""; } }
+  function salvaId(id) { try { localStorage.setItem(ID + T.stanza, id); } catch (e) { /* nulla */ } }
+  function scelteSalvate() {
+    try { return JSON.parse(localStorage.getItem(SCELTE + T.stanza) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function salvaScelte() { try { localStorage.setItem(SCELTE + T.stanza, JSON.stringify(T.scelte)); } catch (e) { /* nulla */ } }
+  /* un id per questa stanza, sempre lo stesso finché si resta sulla stessa aula */
+  function assicuraId() { if (!T.id) { T.id = idSalvato() || ("p" + C.nuovaStanza()); salvaId(T.id); } return T.id; }
 
   /* ------------------------------------------------------------ collegamento */
   function invia(obj) { if (T.canale) return T.canale.invia(obj).catch(function () { return false; }); return Promise.resolve(false); }
@@ -40,7 +52,7 @@
         suStato: function (s) { if (s === "chiuso") { T.errore = "Collegamento interrotto. Controllate la connessione e riprovate."; disegna(); } }
       });
       T.collegamento = false;
-      T.id = T.id || ("p" + C.nuovaStanza());
+      assicuraId();
       entra();
       /* finché il monitor non risponde, il telefono si riannuncia; dopo tre tentativi lo dice */
       if (T.richiesta) clearInterval(T.richiesta);
@@ -90,7 +102,7 @@
       e.preventDefault();
       const n = campo.value.trim();
       if (!n) { campo.focus(); return; }
-      T.nome = n; salvaNome(n); T.id = T.id || ("p" + C.nuovaStanza());
+      T.nome = n; salvaNome(n); assicuraId();
       collega();
     };
   }
@@ -128,6 +140,7 @@
       b.onclick = function () {
         const v = b.getAttribute("data-v");
         T.scelte[d.n] = v;
+        salvaScelte();
         invia({ t: "risposta", id: T.id, nome: T.nome, n: d.n, scelta: v });
         disegna();
         GQ.avviso("Risposta " + v + " inviata.", "ok");
@@ -183,11 +196,17 @@
 
   /* ------------------------------------------------------------ avvio */
   const letto = C.leggiHash(location.hash || location.href);
-  if (letto) { T.stanza = letto.stanza; T.segreto = letto.segreto; T.nome = nomeSalvato(); }
+  if (letto) {
+    T.stanza = letto.stanza; T.segreto = letto.segreto; T.nome = nomeSalvato();
+    T.id = idSalvato();              // stesso partecipante di prima, non uno nuovo
+    T.scelte = scelteSalvate();      // le risposte già date tornano visibili
+  }
   window.addEventListener("hashchange", function () { location.reload(); });
   window.addEventListener("beforeunload", function () {
     if (T.richiesta) clearInterval(T.richiesta);
     try { if (T.canale) T.canale.chiudi(); } catch (e) { /* nulla */ }
   });
   disegna();
+  /* pagina ricaricata dentro la stessa aula: ci si ricollega da soli, con lo stesso id */
+  if (T.stanza && T.segreto && T.nome) collega();
 })();
