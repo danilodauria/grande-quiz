@@ -1,0 +1,6 @@
+# dipendenze delle prove jsdom (si installano con: npm --prefix tests install)
+tests/node_modules/
+
+# cache di Python
+__pycache__/
+*.pyc

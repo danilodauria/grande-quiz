@@ -1,0 +1,27 @@
+name: Prove
+
+# A ogni push: le prove jsdom (aula, export del quiz, correttore) e i controlli
+# dell'aula che non richiedono un browser. L'esito è nella scheda «Actions».
+on:
+  push:
+
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Dipendenze delle prove (jsdom)
+        run: npm install --prefix tests --no-audit --no-fund
+
+      - name: Prove jsdom (aula, quiz, correttore)
+        run: node tests/esegui.mjs
+
+      - name: Controlli dell'aula senza browser
+        run: python3 tests/test_aula_senza_browser.py

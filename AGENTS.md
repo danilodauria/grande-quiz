@@ -10,7 +10,7 @@ Regola fondamentale: **non riscrivere, rinominare o rifattorizzare ciò che funz
 - **Cos'è**: Il Grande Quiz dell'Informatica: sito e libretti per centri anziani, scuole e biblioteche.
 - **Leggi nell'ordine**: README.md → ultimi commit (`git log --oneline -30`) → il resto della cartella.
 - **Verifica prima e dopo ogni modifica**: `python3 tests/test_sito.py` (deve chiudere con «prove superate» al completo).
-- **Robot attivi**: nessun workflow GitHub Actions.
+- **Robot attivi**: a ogni push GitHub Actions esegue `node tests/esegui.mjs` e `python3 tests/test_aula_senza_browser.py` (`.github/workflows/prove.yml`); l'esito è nella scheda **Actions** del repository.
 - **Da sapere**: la cartella `docs/` (sito pubblico) si ricostruisce dalle domande in `sorgenti/` con `python3 strumenti/costruisci.py`: modifica i sorgenti e ricostruisci, non il risultato a mano. **Le soluzioni non devono mai finire nei file pubblici**: `costruisci.py` ne tiene fuori i dati riservati, non aggirarlo. La versione è nel file `VERSIONE`.
 
 Dopo il lavoro aggiungi una riga al registro: https://github.com/danilodauria/danilodauria.github.io/blob/main/HANDOFF-REGISTRO.md

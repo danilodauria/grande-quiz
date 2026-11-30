@@ -1,0 +1,12 @@
+{
+  "name": "grande-quiz-prove",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Prove automatiche della modalità aula che girano senza browser (jsdom).",
+  "scripts": {
+    "test": "node esegui.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}
