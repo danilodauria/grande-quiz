@@ -78,7 +78,7 @@ def prove_qr():
     check("l'alfabeto della stanza ha almeno 30 segni", alfabeto is not None and len(alfabeto.group(1)) >= 30)
 
     # il limite dell'analisi del link deve accettare proprio queste lunghezze
-    m = re.search(r"\(\s*(b\[0-3\]-\[a-z0-9\]\{(\d+),(\d+)\})\s*\)\s*\\\.\s*\(\s*(\[A-Za-z0-9_-\]\{(\d+),(\d+)\} )", canale)
+    m = re.search(r"\(\s*(b\[0-3\]-\[a-z0-9\]\{(\d+),(\d+)\})\s*\)\s*\\\.\s*\(\s*(\[A-Za-z0-9_-\]\{(\d+),(\d+)\})", canale)
     check("leggiHash() accetta stanza e chiave di questa lunghezza",
           m is not None and int(m.group(2)) <= byte_stanza <= int(m.group(3))
           and int(m.group(5)) <= caratteri_chiave <= int(m.group(6)))
@@ -167,7 +167,7 @@ def prove_ripiego_443():
     check("le credenziali non finiscono nel canale cifrato (nessun invio di parola)",
           re.search(r"invia[\s\S]{0,400}?parola", canale) is None)
 
-    m = re.search(r"\(\s*(b\[0-3\]-\[a-z0-9\]\{[^)]+)", canale)
+    m = re.search(r"\(\s*(b\[0-3\]-\[a-z0-9\]\{[^)]+)\)", canale)
     check("il link del QR accetta la stanza del quarto broker (b3-)", m is not None)
 
     m = re.search(r"function ordineBroker\(stanza\)\s*\{([\s\S]*?)\n  \}", canale)
