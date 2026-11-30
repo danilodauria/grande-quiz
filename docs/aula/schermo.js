@@ -177,7 +177,9 @@
       }).join("") + "</select></label>" +
       '<label class="a-spunta"><input type="checkbox" id="a-mescola"' + (H.mescola ? " checked" : "") + (occupato ? " disabled" : "") + "> Mescola le domande</label>" +
       "</div>" +
-      (H.errore ? '<p class="a-errore" role="alert">' + esc(H.errore) + "</p>" : "") +
+      (H.errore ? '<p class="a-errore" role="alert">' + esc(H.errore) +
+        "<br><b>Se la rete blocca le porte 8884, 8084 e 8081</b> dei broker, l'aula non si apre: serve una rete che le lasci passare, " +
+        "oppure che lasci passare almeno la 443 (shiftr.io).</p>" : "") +
       '<button class="a-bt a-bt-primario a-bt-grande" id="a-apri" type="submit"' + (occupato ? " disabled" : "") + ">" +
       GQ.icona("telefono") + (occupato ? "Apro il canale…" : "Apri l'aula") + "</button>" +
       "</form>" +
@@ -295,19 +297,21 @@
       '<div class="a-mani" id="a-mani"></div>' +
       "</section></div>" +
       '<nav class="a-comandi">' +
-      '<button class="a-bt a-bt-grande" id="a-indietro" type="button"' + (H.i === 0 && !H.distribuzione ? " disabled" : "") + ">" + GQ.icona("indietro") +
-      (H.distribuzione ? "Torna alla domanda" : "Indietro") + "</button>" +
+      '<button class="a-bt a-bt-grande" id="a-indietro" type="button"' + (H.i === 0 ? " disabled" : "") + ">" + GQ.icona("indietro") +
+      "Indietro</button>" +
+      '<button class="a-bt" id="a-conteggi" type="button" aria-pressed="' + (H.distribuzione ? "true" : "false") + '">' +
+      (H.distribuzione ? "Nascondi i conteggi" : "Mostra i conteggi") + "</button>" +
       '<button class="a-bt a-bt-primario a-bt-grande" id="a-avanti" type="button">' +
-      (!H.distribuzione ? "Fine domanda" : H.i < H.domande.length - 1 ? "Prossima domanda" : "Termina il quiz") + GQ.icona("avanti") + "</button>" +
+      (H.i < H.domande.length - 1 ? "Prossima domanda" : "Termina il quiz") + GQ.icona("avanti") + "</button>" +
       "</nav>";
 
+    /* i conteggi sono un'opzione a parte: si aprono e si chiudono con lo stesso pulsante,
+       e chi ha fretta passa alla domanda dopo con un clic solo */
     $("#a-indietro").onclick = function () {
-      if (H.distribuzione) { H.distribuzione = false; disegna(); return; }   // torna a far vedere le opzioni
       if (H.i > 0) { H.i--; H.distribuzione = false; trasmetti(); disegna(); }
     };
+    $("#a-conteggi").onclick = function () { H.distribuzione = !H.distribuzione; disegna(); };
     $("#a-avanti").onclick = function () {
-      /* primo clic: si chiude la domanda e compaiono i conteggi; secondo clic: si passa avanti */
-      if (!H.distribuzione) { H.distribuzione = true; disegna(); return; }
       H.distribuzione = false;
       if (H.i < H.domande.length - 1) { H.i++; trasmetti(); disegna(); }
       else { H.fase = "fine"; trasmetti(); disegna(); }
