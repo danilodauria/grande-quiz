@@ -173,7 +173,7 @@ def build():
 
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="mark">{icons.phoenix_mark(80)}</div>
+    <div class="mark">{icons.phoenix_mark(34)}</div>
     <div class="name">FeniceOS</div>
     <nav id="topnav">{top_nav}</nav>
     <div class="a11y-controls" role="group" aria-label="Accessibilità">
@@ -187,7 +187,7 @@ def build():
 
 <div class="hero">
   <div class="hero-inner">
-    <div class="mark-big">{icons.phoenix_mark(280)}</div>
+    <div class="mark-big">{icons.phoenix_mark(150)}</div>
     <div>
       <div class="hero-kicker">Manuale interattivo &middot; Fondamenti &middot; Quiz</div>
       <h1>Fenice<span>OS</span> &mdash; Tecnologia Gentile per Tutte le Età</h1>
