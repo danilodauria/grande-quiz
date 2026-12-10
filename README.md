@@ -31,6 +31,23 @@ Il repository è pubblico: per questo **le soluzioni non ci sono**. Stanno solo 
 | `strumenti/costruisci.py` | Rigenera `docs/` dai sorgenti: `python3 strumenti/costruisci.py --privato ../grande-quiz-PRIVATO` |
 | `tests/test_sito.py` | Prove automatiche (Playwright): nessuna soluzione in chiaro, timer, esportazione, cassaforte |
 
+## Costruire `docs/`
+`docs/` si rigenera dalle domande in `sorgenti/` con `strumenti/costruisci.py`. Servono Python 3 e due librerie,
+che non sono nel repository:
+
+```bash
+python3 -m pip install markdown beautifulsoup4
+```
+
+Poi:
+
+```bash
+python3 strumenti/costruisci.py
+```
+
+Con `python3 strumenti/costruisci.py --privato ../grande-quiz-PRIVATO` aggiunge il contenuto riservato.
+Gli script che rifanno i PDF (`build.py`, `assemble.py`, `finalize.py`) vogliono altre librerie: non servono per `docs/`.
+
 ## Licenze
 - **Contenuti** (domande, testi, grafica): © 2026 Danilo D'Auria, [CC BY-NC-SA 4.0](LICENZA-CONTENUTI.md) — citare sempre l'autore.
 - **Codice**: [MIT](LICENSE).
