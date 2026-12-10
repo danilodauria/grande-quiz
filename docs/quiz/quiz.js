@@ -665,7 +665,7 @@
       info: ses.info,
       impostazioni: { modalita: ses.modo, timerSecondi: ses.modo === "tempo" && ses.imp.timer ? ses.imp.secondi : null,
         schedaMinuti: ses.modo === "scheda" && ses.imp.schedaTimer ? ses.imp.schedaMinuti : null, alloScadere: ses.imp.scadenza,
-        indietro: ses.imp.indietro, ordine: ses.imp.ordine, ambito: ses.imp.ambito },
+        indietro: ses.imp.indietro, ordine: ses.imp.ordine, ambito: ses.imp.ambito, quante: ses.elenco.length },
       domande: ses.elenco, answers: risposte, tempi: ses.tempi, scadute: ses.scadute,
       iniziato: ses.iniziato, finito: ses.finito || new Date().toISOString(),
       durataSecondi: Math.round((new Date(ses.finito || Date.now()) - new Date(ses.iniziato)) / 1000)
